@@ -58,15 +58,16 @@ export default function RegisterPage() {
   return (
     <AppShell
       title="Patient Registration"
+      publicTopBar
       navItems={[
         { href: '/', label: 'Home' },
         { href: '/facilities', label: 'Find Clinics' },
       ]}
     >
       <div className="mx-auto max-w-md py-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-bold text-slate-900">Create patient account</h1>
-          <p className="mt-1 text-sm text-slate-600">
+        <div className="rounded-2xl border border-[#E5EAF0] bg-white p-6 shadow-2xs sm:p-8">
+          <h1 className="text-2xl font-semibold text-[#172033]">Create patient account</h1>
+          <p className="mt-1 text-sm text-[#687386]">
             Book appointments and view your live clinic queue status.
           </p>
 
@@ -76,87 +77,97 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div>
-              <label htmlFor="reg-name" className="block text-sm font-medium text-slate-800">
-                Full name
-              </label>
-              <input
-                id="reg-name"
-                type="text"
-                required
-                minLength={2}
-                maxLength={100}
-                autoComplete="name"
-                placeholder="Amina Wanjiku"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-              />
+          <form onSubmit={handleSubmit} className="mt-5 space-y-5">
+            <div className="space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#687386]">
+                Personal Details
+              </p>
+              <div>
+                <label htmlFor="reg-name" className="block text-xs font-medium text-[#687386]">
+                  Full name
+                </label>
+                <input
+                  id="reg-name"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  autoComplete="name"
+                  placeholder="Amina Wanjiku"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="mt-1.5 block w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
+                />
+              </div>
             </div>
 
-            <div>
-              <label htmlFor="reg-phone" className="block text-sm font-medium text-slate-800">
-                Phone number
-              </label>
-              <input
-                id="reg-phone"
-                type="tel"
-                required
-                autoComplete="tel"
-                placeholder="+254712345678"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-              />
-              <p className="mt-1 text-xs text-slate-500">Format: +2547XXXXXXXX or +2541XXXXXXXX</p>
-            </div>
+            <div className="space-y-4 border-t border-[#E5EAF0] pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#687386]">
+                Contact &amp; Security
+              </p>
+              <div>
+                <label htmlFor="reg-phone" className="block text-xs font-medium text-[#687386]">
+                  Phone number
+                </label>
+                <input
+                  id="reg-phone"
+                  type="tel"
+                  required
+                  autoComplete="tel"
+                  placeholder="+254712345678"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="mt-1.5 block w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
+                />
+                <p className="mt-1 text-xs text-[#687386]">Format: +2547XXXXXXXX or +2541XXXXXXXX</p>
+              </div>
 
-            <div>
-              <label htmlFor="reg-email" className="block text-sm font-medium text-slate-800">
-                Email <span className="font-normal text-slate-500">(optional)</span>
-              </label>
-              <input
-                id="reg-email"
-                type="email"
-                autoComplete="email"
-                placeholder="amina@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-              />
-            </div>
+              <div>
+                <label htmlFor="reg-email" className="block text-xs font-medium text-[#687386]">
+                  Email <span className="font-normal">(optional)</span>
+                </label>
+                <input
+                  id="reg-email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="amina@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="mt-1.5 block w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
+                />
+              </div>
 
-            <div>
-              <label htmlFor="reg-password" className="block text-sm font-medium text-slate-800">
-                Password
-              </label>
-              <input
-                id="reg-password"
-                type="password"
-                required
-                minLength={8}
-                maxLength={128}
-                autoComplete="new-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-              />
-              <p className="mt-1 text-xs text-slate-500">At least 8 characters</p>
+              <div>
+                <label htmlFor="reg-password" className="block text-xs font-medium text-[#687386]">
+                  Password
+                </label>
+                <input
+                  id="reg-password"
+                  type="password"
+                  required
+                  minLength={8}
+                  maxLength={128}
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="mt-1.5 block w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
+                />
+                <p className="mt-1 text-xs text-[#687386]">At least 8 characters</p>
+              </div>
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="w-full rounded-xl bg-[#1677E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#125BB5] disabled:opacity-60"
             >
               {submitting ? 'Creating account...' : 'Create account'}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-[#687386]">
             Already have an account?{' '}
-            <Link href="/login" className="font-semibold text-teal-800 hover:underline">
+            <Link href="/login" className="font-semibold text-[#1677E8] hover:underline">
               Sign in
             </Link>
           </p>

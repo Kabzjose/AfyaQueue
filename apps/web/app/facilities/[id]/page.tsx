@@ -6,6 +6,7 @@ import { Suspense, useCallback, useEffect, useState } from 'react';
 import { ArrowLeft, CalendarPlus, MapPin, UserRound } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { EmptyState, ErrorBanner, LoadingState } from '@/components/StateViews';
+import { CardSkeleton } from '@/components/ui/Skeleton';
 import { apiFetch, ApiError } from '@/lib/api';
 import { roleHomePath, useAuth } from '@/lib/auth';
 import type { Facility, FacilityStaffMember } from '@/lib/types';
@@ -63,6 +64,7 @@ function FacilityDetailContent() {
   return (
     <AppShell
       title="Clinic Details"
+      publicTopBar
       navItems={[
         { href: '/', label: 'Home' },
         { href: '/facilities', label: 'Find Clinics' },
@@ -72,7 +74,7 @@ function FacilityDetailContent() {
       <div className="mx-auto max-w-3xl space-y-6">
         <Link
           href="/facilities"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-800 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1677E8] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to clinics
@@ -81,15 +83,15 @@ function FacilityDetailContent() {
         {error && <ErrorBanner message={error} onRetry={loadData} />}
 
         {loading ? (
-          <LoadingState label="Loading clinic details..." />
+          <CardSkeleton count={2} />
         ) : facility ? (
           <>
-            <section className="rounded-2xl border border-slate-200 bg-white p-6">
+            <section className="rounded-2xl border border-[#E5EAF0] bg-white p-6 shadow-2xs">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h1 className="text-2xl font-bold text-slate-900">{facility.name}</h1>
-                  <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
-                    <MapPin className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                  <h1 className="text-2xl font-semibold text-[#172033]">{facility.name}</h1>
+                  <p className="mt-1 flex items-center gap-1.5 text-sm text-[#687386]">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
                     <span>
                       {facility.county} County
                       {facility.address ? ` — ${facility.address}` : ''}
@@ -100,7 +102,7 @@ function FacilityDetailContent() {
                 {user?.role === 'PATIENT' ? (
                   <Link
                     href={`/patient/book?facilityId=${facility.id}`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1677E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#125BB5]"
                   >
                     <CalendarPlus className="h-4 w-4" aria-hidden="true" />
                     Book appointment
@@ -108,7 +110,7 @@ function FacilityDetailContent() {
                 ) : !user ? (
                   <Link
                     href="/login"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1677E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#125BB5]"
                   >
                     Sign in to book
                   </Link>
@@ -117,7 +119,7 @@ function FacilityDetailContent() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold text-slate-900">Healthcare workers</h2>
+              <h2 className="text-lg font-semibold text-[#172033]">Healthcare workers</h2>
               {staff.length === 0 ? (
                 <EmptyState
                   title="No active workers listed"
@@ -128,15 +130,15 @@ function FacilityDetailContent() {
                   {staff.map((worker) => (
                     <li
                       key={worker.id}
-                      className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[#E5EAF0] bg-white p-4 shadow-2xs"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-800">
+                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#EAF3FF] text-[#1677E8]">
                           <UserRound className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-slate-900">{worker.fullName}</p>
-                          <p className="text-xs text-slate-600">
+                          <p className="text-sm font-semibold text-[#172033]">{worker.fullName}</p>
+                          <p className="text-xs text-[#687386]">
                             {worker.title || 'Healthcare Worker'}
                           </p>
                         </div>
@@ -145,7 +147,7 @@ function FacilityDetailContent() {
                       {user?.role === 'PATIENT' && (
                         <Link
                           href={`/patient/book?facilityId=${facility.id}&staffId=${worker.id}`}
-                          className="rounded-lg border border-teal-700 px-3 py-1.5 text-xs font-semibold text-teal-800 hover:bg-teal-50"
+                          className="rounded-xl border border-[#1677E8]/30 bg-[#EAF3FF] px-3 py-1.5 text-xs font-semibold text-[#1677E8] hover:bg-[#1677E8] hover:text-white transition-colors"
                         >
                           Book
                         </Link>

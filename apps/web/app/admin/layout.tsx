@@ -2,19 +2,24 @@
 
 import { AppShell } from '@/components/AppShell';
 import { RoleGuard } from '@/components/RoleGuard';
+import { ADMIN_NAV } from '@/lib/nav';
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
+  return <RoleGuard allowed={['ADMIN']}>{children}</RoleGuard>;
+}
+
+export function AdminShell({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <RoleGuard allowed={['ADMIN']}>
-      <AppShell
-        title="Admin Console"
-        navItems={[
-          { href: '/admin', label: 'Clinics' },
-          { href: '/admin/staff', label: 'Workers & Hours' },
-        ]}
-      >
-        {children}
-      </AppShell>
-    </RoleGuard>
+    <AppShell title={title} description={description} navItems={ADMIN_NAV}>
+      {children}
+    </AppShell>
   );
 }

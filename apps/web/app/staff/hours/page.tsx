@@ -2,9 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { ScheduleManager } from '@/components/ScheduleManager';
-import { ErrorBanner, LoadingState } from '@/components/StateViews';
+import { ErrorBanner } from '@/components/StateViews';
+import { TableSkeleton } from '@/components/ui/Skeleton';
 import { apiFetch, ApiError } from '@/lib/api';
 import type { StaffMe } from '@/lib/types';
+import { StaffShell } from '../layout';
 
 export default function StaffHoursPage() {
   const [staffMe, setStaffMe] = useState<StaffMe | null>(null);
@@ -12,7 +14,6 @@ export default function StaffHoursPage() {
   const [error, setError] = useState<string | null>(null);
 
   const loadMe = useCallback(async () => {
-    setLoading(true);
     setError(null);
     try {
       const me = await apiFetch<StaffMe>('/staff/me');
@@ -32,21 +33,20 @@ export default function StaffHoursPage() {
   }, [loadMe]);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">My Working Hours</h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Set your weekly consultation hours in East Africa Time (Africa/Nairobi).
-        </p>
+    <StaffShell
+      title="My Working Hours"
+      description="Configure your weekly consultation schedule in Africa/Nairobi time"
+      userDisplayName={staffMe?.fullName}
+    >
+      <div className="mx-auto max-w-4xl space-y-6">
+        {error && <ErrorBanner message={error} onRetry={loadMe} />}
+
+        {loading ? (
+          <TableSkeleton rows={4} />
+        ) : staffMe ? (
+          <ScheduleManager staffId={staffMe.id} staffName={staffMe.fullName} />
+        ) : null}
       </div>
-
-      {error && <ErrorBanner message={error} onRetry={loadMe} />}
-
-      {loading ? (
-        <LoadingState label="Loading your profile..." />
-      ) : staffMe ? (
-        <ScheduleManager staffId={staffMe.id} staffName={staffMe.fullName} />
-      ) : null}
-    </div>
+    </StaffShell>
   );
 }

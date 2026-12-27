@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { Building2, ChevronRight, MapPin, Search } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
-import { EmptyState, ErrorBanner, LoadingState } from '@/components/StateViews';
+import { EmptyState, ErrorBanner } from '@/components/StateViews';
+import { CardSkeleton } from '@/components/ui/Skeleton';
 import { apiFetch, ApiError } from '@/lib/api';
 import { roleHomePath, useAuth } from '@/lib/auth';
 import type { Facility } from '@/lib/types';
@@ -59,6 +60,7 @@ export default function FacilitiesPage() {
   return (
     <AppShell
       title="Find Clinics"
+      publicTopBar
       navItems={[
         { href: '/', label: 'Home' },
         { href: '/facilities', label: 'Find Clinics' },
@@ -67,8 +69,8 @@ export default function FacilitiesPage() {
     >
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Find a clinic</h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <h1 className="text-2xl font-semibold text-[#172033]">Find a clinic</h1>
+          <p className="mt-1 text-sm text-[#687386]">
             Search clinics by county to view available healthcare workers and book a visit.
           </p>
         </div>
@@ -80,7 +82,7 @@ export default function FacilitiesPage() {
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#687386]"
                 aria-hidden="true"
               />
               <input
@@ -89,14 +91,14 @@ export default function FacilitiesPage() {
                 placeholder="Filter by county (e.g. Nairobi, Kisumu, Mombasa)"
                 value={county}
                 onChange={(e) => setCounty(e.target.value)}
-                className="block w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                className="block w-full rounded-xl border border-[#E5EAF0] bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#172033] placeholder:text-[#687386] focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
               />
             </div>
           </div>
           <div className="flex gap-2">
             <button
               type="submit"
-              className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="rounded-xl bg-[#1677E8] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#125BB5]"
             >
               Search
             </button>
@@ -107,7 +109,7 @@ export default function FacilitiesPage() {
                   setCounty('');
                   void loadFacilities('');
                 }}
-                className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-[#E5EAF0] bg-white px-4 py-2.5 text-sm font-medium text-[#172033] hover:bg-[#F5F7FA]"
               >
                 Clear
               </button>
@@ -118,7 +120,7 @@ export default function FacilitiesPage() {
         {error && <ErrorBanner message={error} onRetry={() => loadFacilities(county)} />}
 
         {loading ? (
-          <LoadingState label="Loading clinics..." />
+          <CardSkeleton count={4} />
         ) : facilities.length === 0 ? (
           <EmptyState
             title="No clinics found"
@@ -134,24 +136,24 @@ export default function FacilitiesPage() {
               <li key={facility.id}>
                 <Link
                   href={`/facilities/${facility.id}`}
-                  className="flex h-full items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 transition-colors hover:border-teal-600 hover:bg-teal-50/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+                  className="flex h-full items-center justify-between gap-4 rounded-2xl border border-[#E5EAF0] bg-white p-5 shadow-2xs transition-colors hover:border-[#1677E8] hover:bg-[#EAF3FF]/40"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex items-center gap-2">
-                      <Building2 className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
-                      <h2 className="truncate text-base font-semibold text-slate-900">
+                      <Building2 className="h-4 w-4 shrink-0 text-[#1677E8]" aria-hidden="true" />
+                      <h2 className="truncate text-base font-semibold text-[#172033]">
                         {facility.name}
                       </h2>
                     </div>
-                    <p className="flex items-center gap-1.5 text-sm text-slate-600">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                    <p className="flex items-center gap-1.5 text-sm text-[#687386]">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{facility.county} County</span>
                     </p>
                     {facility.address && (
-                      <p className="truncate text-xs text-slate-500">{facility.address}</p>
+                      <p className="truncate text-xs text-[#687386]">{facility.address}</p>
                     )}
                   </div>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[#687386]" aria-hidden="true" />
                 </Link>
               </li>
             ))}

@@ -38,15 +38,16 @@ export default function LoginPage() {
   return (
     <AppShell
       title="Sign in"
+      publicTopBar
       navItems={[
         { href: '/', label: 'Home' },
         { href: '/facilities', label: 'Find Clinics' },
       ]}
     >
       <div className="mx-auto max-w-md py-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <h1 className="text-2xl font-bold text-slate-900">Sign in to AfyaQueue</h1>
-          <p className="mt-1 text-sm text-slate-600">
+        <div className="rounded-2xl border border-[#E5EAF0] bg-white p-6 shadow-2xs sm:p-8">
+          <h1 className="text-2xl font-semibold text-[#172033]">Sign in to AfyaQueue</h1>
+          <p className="mt-1 text-sm text-[#687386]">
             Use your Kenyan phone number and password.
           </p>
 
@@ -58,7 +59,7 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="login-phone" className="block text-sm font-medium text-slate-800">
+              <label htmlFor="login-phone" className="block text-xs font-medium text-[#687386]">
                 Phone number
               </label>
               <input
@@ -69,13 +70,13 @@ export default function LoginPage() {
                 placeholder="+254712345678"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                className="mt-1.5 block w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-sm text-[#172033] placeholder:text-[#687386]/60 focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
               />
-              <p className="mt-1 text-xs text-slate-500">Format: +2547XXXXXXXX or +2541XXXXXXXX</p>
+              <p className="mt-1 text-xs text-[#687386]">Format: +2547XXXXXXXX or +2541XXXXXXXX</p>
             </div>
 
             <div>
-              <label htmlFor="login-password" className="block text-sm font-medium text-slate-800">
+              <label htmlFor="login-password" className="block text-xs font-medium text-[#687386]">
                 Password
               </label>
               <input
@@ -85,22 +86,22 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+                className="mt-1.5 block w-full rounded-xl border border-[#E5EAF0] bg-white px-3.5 py-2.5 text-sm text-[#172033] focus:border-[#1677E8] focus:outline-none focus:ring-2 focus:ring-[#1677E8]/15"
               />
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+              className="w-full rounded-xl bg-[#1677E8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#125BB5] disabled:opacity-60"
             >
               {submitting ? 'Signing in...' : 'Sign in'}
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-[#687386]">
             New patient?{' '}
-            <Link href="/register" className="font-semibold text-teal-800 hover:underline">
+            <Link href="/register" className="font-semibold text-[#1677E8] hover:underline">
               Create an account
             </Link>
           </p>
