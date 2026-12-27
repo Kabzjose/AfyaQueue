@@ -16,8 +16,8 @@ export declare class FacilitiesController {
         address: string | null;
     }>;
     findStaff(id: string): Promise<{
-        id: string;
         fullName: string;
+        id: string;
         facilityId: string;
         title: string | null;
     }[]>;

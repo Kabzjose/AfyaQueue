@@ -10,11 +10,6 @@ export declare class StaffService {
         fullName: string;
     }>;
     findAll(): Prisma.PrismaPromise<{
-        id: string;
-        fullName: string;
-        facilityId: string;
-        title: string | null;
-        isActive: boolean;
         user: {
             phone: string;
         };
@@ -22,13 +17,13 @@ export declare class StaffService {
             name: string;
             county: string;
         };
+        fullName: string;
+        id: string;
+        facilityId: string;
+        title: string | null;
+        isActive: boolean;
     }[]>;
     create(dto: CreateStaffDto): Promise<{
-        id: string;
-        fullName: string;
-        facilityId: string;
-        title: string | null;
-        isActive: boolean;
         user: {
             phone: string;
         };
@@ -36,13 +31,13 @@ export declare class StaffService {
             name: string;
             county: string;
         };
+        fullName: string;
+        id: string;
+        facilityId: string;
+        title: string | null;
+        isActive: boolean;
     } | null>;
     update(id: string, dto: UpdateStaffDto): Promise<{
-        id: string;
-        fullName: string;
-        facilityId: string;
-        title: string | null;
-        isActive: boolean;
         user: {
             phone: string;
         };
@@ -50,5 +45,10 @@ export declare class StaffService {
             name: string;
             county: string;
         };
+        fullName: string;
+        id: string;
+        facilityId: string;
+        title: string | null;
+        isActive: boolean;
     }>;
 }

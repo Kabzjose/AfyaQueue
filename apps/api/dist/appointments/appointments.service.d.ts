@@ -10,8 +10,8 @@ export declare class AppointmentsService {
         createdAt: Date;
         facilityId: string;
         staffId: string;
-        patientId: string;
         startsAt: Date;
+        patientId: string;
         status: import("../generated/prisma/enums.js").AppointmentStatus;
     }>;
     history(userId: string): Promise<({
@@ -26,8 +26,8 @@ export declare class AppointmentsService {
         createdAt: Date;
         facilityId: string;
         staffId: string;
-        patientId: string;
         startsAt: Date;
+        patientId: string;
         status: import("../generated/prisma/enums.js").AppointmentStatus;
     })[]>;
     forFacilityDay(userId: string, date: string): Promise<({
@@ -43,8 +43,8 @@ export declare class AppointmentsService {
         createdAt: Date;
         facilityId: string;
         staffId: string;
-        patientId: string;
         startsAt: Date;
+        patientId: string;
         status: import("../generated/prisma/enums.js").AppointmentStatus;
     })[]>;
     cancel(id: string, user: AuthUser): Promise<{
