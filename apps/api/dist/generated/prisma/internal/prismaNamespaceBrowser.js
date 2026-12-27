@@ -1,0 +1,105 @@
+import * as runtime from "@prisma/client/runtime/index-browser";
+export const Decimal = runtime.Decimal;
+export const NullTypes = {
+    DbNull: runtime.NullTypes.DbNull,
+    JsonNull: runtime.NullTypes.JsonNull,
+    AnyNull: runtime.NullTypes.AnyNull,
+};
+export const DbNull = runtime.DbNull;
+export const JsonNull = runtime.JsonNull;
+export const AnyNull = runtime.AnyNull;
+export const ModelName = {
+    User: 'User',
+    PatientProfile: 'PatientProfile',
+    Facility: 'Facility',
+    Staff: 'Staff',
+    Schedule: 'Schedule',
+    Appointment: 'Appointment',
+    QueueEntry: 'QueueEntry',
+    Notification: 'Notification'
+};
+export const TransactionIsolationLevel = runtime.makeStrictEnum({
+    ReadUncommitted: 'ReadUncommitted',
+    ReadCommitted: 'ReadCommitted',
+    RepeatableRead: 'RepeatableRead',
+    Serializable: 'Serializable'
+});
+export const UserScalarFieldEnum = {
+    id: 'id',
+    phone: 'phone',
+    email: 'email',
+    passwordHash: 'passwordHash',
+    role: 'role',
+    createdAt: 'createdAt'
+};
+export const PatientProfileScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    fullName: 'fullName',
+    phone: 'phone',
+    dateOfBirth: 'dateOfBirth'
+};
+export const FacilityScalarFieldEnum = {
+    id: 'id',
+    name: 'name',
+    county: 'county',
+    address: 'address'
+};
+export const StaffScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    facilityId: 'facilityId',
+    fullName: 'fullName',
+    title: 'title',
+    isActive: 'isActive'
+};
+export const ScheduleScalarFieldEnum = {
+    id: 'id',
+    staffId: 'staffId',
+    weekday: 'weekday',
+    startMinute: 'startMinute',
+    endMinute: 'endMinute',
+    slotMinutes: 'slotMinutes'
+};
+export const AppointmentScalarFieldEnum = {
+    id: 'id',
+    patientId: 'patientId',
+    facilityId: 'facilityId',
+    staffId: 'staffId',
+    startsAt: 'startsAt',
+    status: 'status',
+    createdAt: 'createdAt'
+};
+export const QueueEntryScalarFieldEnum = {
+    id: 'id',
+    facilityId: 'facilityId',
+    patientId: 'patientId',
+    appointmentId: 'appointmentId',
+    queueDate: 'queueDate',
+    ticketNumber: 'ticketNumber',
+    priority: 'priority',
+    status: 'status',
+    checkedInAt: 'checkedInAt',
+    calledAt: 'calledAt',
+    completedAt: 'completedAt'
+};
+export const NotificationScalarFieldEnum = {
+    id: 'id',
+    appointmentId: 'appointmentId',
+    message: 'message',
+    sendAt: 'sendAt',
+    status: 'status'
+};
+export const SortOrder = {
+    asc: 'asc',
+    desc: 'desc'
+};
+export const QueryMode = {
+    default: 'default',
+    insensitive: 'insensitive'
+};
+export const NullsOrder = {
+    first: 'first',
+    last: 'last'
+};
+//# sourceMappingURL=prismaNamespaceBrowser.js.map

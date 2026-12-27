@@ -1,0 +1,12 @@
+import * as Prisma from './internal/prismaNamespaceBrowser.js';
+export { Prisma };
+export * as $Enums from './enums.js';
+export * from './enums.js';
+export type User = Prisma.UserModel;
+export type PatientProfile = Prisma.PatientProfileModel;
+export type Facility = Prisma.FacilityModel;
+export type Staff = Prisma.StaffModel;
+export type Schedule = Prisma.ScheduleModel;
+export type Appointment = Prisma.AppointmentModel;
+export type QueueEntry = Prisma.QueueEntryModel;
+export type Notification = Prisma.NotificationModel;

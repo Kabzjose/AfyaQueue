@@ -1,13 +1,147 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  PATIENT
+  STAFF
+  ADMIN
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum QueueStatus {
+  WAITING
+  CALLED
+  IN_SERVICE
+  DONE
+  SKIPPED
+}
+
+// Order matters: sorting descending puts EMERGENCY first
+enum Priority {
+  NORMAL
+  PRIORITY
+  EMERGENCY
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model User {
+  id           String          @id @default(uuid())
+  phone        String          @unique
+  email        String?         @unique
+  passwordHash String
+  role         Role            @default(PATIENT)
+  createdAt    DateTime        @default(now())
+  patient      PatientProfile?
+  staff        Staff?
+}
+
+model PatientProfile {
+  id           String        @id @default(uuid())
+  userId       String?       @unique // empty for walk-ins
+  user         User?         @relation(fields: [userId], references: [id])
+  fullName     String
+  phone        String
+  dateOfBirth  DateTime?     @db.Date
+  appointments Appointment[]
+  queueEntries QueueEntry[]
+}
+
+model Facility {
+  id           String        @id @default(uuid())
+  name         String
+  county       String
+  address      String?
+  staff        Staff[]
+  appointments Appointment[]
+  queueEntries QueueEntry[]
+}
+
+model Staff {
+  id           String        @id @default(uuid())
+  userId       String        @unique
+  user         User          @relation(fields: [userId], references: [id])
+  facilityId   String
+  facility     Facility      @relation(fields: [facilityId], references: [id])
+  fullName     String
+  title        String?
+  isActive     Boolean       @default(true)
+  schedules    Schedule[]
+  appointments Appointment[]
+}
+
+model Schedule {
+  id          String @id @default(uuid())
+  staffId     String
+  staff       Staff  @relation(fields: [staffId], references: [id])
+  weekday     Int // 0 = Sunday
+  startMinute Int // minutes after midnight
+  endMinute   Int
+  slotMinutes Int    @default(20)
+
+  @@unique([staffId, weekday, startMinute])
+}
+
+model Appointment {
+  id            String            @id @default(uuid())
+  patientId     String
+  patient       PatientProfile    @relation(fields: [patientId], references: [id])
+  facilityId    String
+  facility      Facility          @relation(fields: [facilityId], references: [id])
+  staffId       String
+  staff         Staff             @relation(fields: [staffId], references: [id])
+  startsAt      DateTime
+  status        AppointmentStatus @default(BOOKED)
+  createdAt     DateTime          @default(now())
+  queueEntry    QueueEntry?
+  notifications Notification[]
+
+  @@index([patientId, startsAt])
+  @@index([facilityId, startsAt])
+}
+
+model QueueEntry {
+  id            String         @id @default(uuid())
+  facilityId    String
+  facility      Facility       @relation(fields: [facilityId], references: [id])
+  patientId     String
+  patient       PatientProfile @relation(fields: [patientId], references: [id])
+  appointmentId String?        @unique // empty for walk-ins
+  appointment   Appointment?   @relation(fields: [appointmentId], references: [id])
+  queueDate     DateTime       @db.Date
+  ticketNumber  Int
+  priority      Priority       @default(NORMAL)
+  status        QueueStatus    @default(WAITING)
+  checkedInAt   DateTime       @default(now())
+  calledAt      DateTime?
+  completedAt   DateTime?
+
+  @@unique([facilityId, queueDate, ticketNumber])
+  @@index([facilityId, queueDate, status])
+}
+
+model Notification {
+  id            String             @id @default(uuid())
+  appointmentId String
+  appointment   Appointment        @relation(fields: [appointmentId], references: [id])
+  message       String
+  sendAt        DateTime
+  status        NotificationStatus @default(PENDING)
 }
