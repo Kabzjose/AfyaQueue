@@ -5,27 +5,27 @@ export declare class SchedulesController {
     private readonly schedules;
     constructor(schedules: SchedulesService);
     findForStaff(staffId: string): import("../generated/prisma/internal/prismaNamespace.js").PrismaPromise<{
+        id: string;
+        staffId: string;
         weekday: number;
         startMinute: number;
         endMinute: number;
         slotMinutes: number;
-        id: string;
-        staffId: string;
     }[]>;
     create(staffId: string, dto: CreateScheduleDto, user: AuthUser): Promise<{
+        id: string;
+        staffId: string;
         weekday: number;
         startMinute: number;
         endMinute: number;
         slotMinutes: number;
-        id: string;
-        staffId: string;
     }>;
     remove(id: string, user: AuthUser): Promise<{
+        id: string;
+        staffId: string;
         weekday: number;
         startMinute: number;
         endMinute: number;
         slotMinutes: number;
-        id: string;
-        staffId: string;
     }>;
 }

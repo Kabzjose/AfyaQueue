@@ -10,7 +10,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-var _a, _b, _c, _d;
 import { Body, Controller, Get, Param, ParseUUIDPipe, Patch, Post, Query } from '@nestjs/common';
 import { CurrentUser, Roles } from '../auth/auth.decorators.js';
 import { BookAppointmentDto, DateQueryDto, SlotsQueryDto } from './appointment.dto.js';
@@ -40,7 +39,7 @@ __decorate([
     Get('slots'),
     __param(0, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [typeof (_b = typeof SlotsQueryDto !== "undefined" && SlotsQueryDto) === "function" ? _b : Object]),
+    __metadata("design:paramtypes", [SlotsQueryDto]),
     __metadata("design:returntype", void 0)
 ], AppointmentsController.prototype, "slots", null);
 __decorate([
@@ -49,7 +48,7 @@ __decorate([
     __param(0, CurrentUser()),
     __param(1, Body()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, typeof (_c = typeof BookAppointmentDto !== "undefined" && BookAppointmentDto) === "function" ? _c : Object]),
+    __metadata("design:paramtypes", [Object, BookAppointmentDto]),
     __metadata("design:returntype", void 0)
 ], AppointmentsController.prototype, "book", null);
 __decorate([
@@ -66,7 +65,7 @@ __decorate([
     __param(0, CurrentUser()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, typeof (_d = typeof DateQueryDto !== "undefined" && DateQueryDto) === "function" ? _d : Object]),
+    __metadata("design:paramtypes", [Object, DateQueryDto]),
     __metadata("design:returntype", void 0)
 ], AppointmentsController.prototype, "forDay", null);
 __decorate([
@@ -79,7 +78,7 @@ __decorate([
 ], AppointmentsController.prototype, "cancel", null);
 AppointmentsController = __decorate([
     Controller('appointments'),
-    __metadata("design:paramtypes", [typeof (_a = typeof AppointmentsService !== "undefined" && AppointmentsService) === "function" ? _a : Object])
+    __metadata("design:paramtypes", [AppointmentsService])
 ], AppointmentsController);
 export { AppointmentsController };
 //# sourceMappingURL=appointments.controller.js.map

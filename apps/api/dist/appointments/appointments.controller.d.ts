@@ -7,45 +7,45 @@ export declare class AppointmentsController {
     slots(query: SlotsQueryDto): Promise<Date[]>;
     book(user: AuthUser, dto: BookAppointmentDto): Promise<{
         id: string;
+        createdAt: Date;
         facilityId: string;
-        patientId: string;
         staffId: string;
+        patientId: string;
         startsAt: Date;
         status: import("../generated/prisma/enums.js").AppointmentStatus;
-        createdAt: Date;
     }>;
     history(user: AuthUser): Promise<({
-        staff: {
-            fullName: string;
-        };
         facility: {
             name: string;
         };
+        staff: {
+            fullName: string;
+        };
     } & {
         id: string;
+        createdAt: Date;
         facilityId: string;
-        patientId: string;
         staffId: string;
+        patientId: string;
         startsAt: Date;
         status: import("../generated/prisma/enums.js").AppointmentStatus;
-        createdAt: Date;
     })[]>;
     forDay(user: AuthUser, query: DateQueryDto): Promise<({
         staff: {
             fullName: string;
         };
         patient: {
-            fullName: string;
             phone: string;
+            fullName: string;
         };
     } & {
         id: string;
+        createdAt: Date;
         facilityId: string;
-        patientId: string;
         staffId: string;
+        patientId: string;
         startsAt: Date;
         status: import("../generated/prisma/enums.js").AppointmentStatus;
-        createdAt: Date;
     })[]>;
     cancel(id: string, user: AuthUser): Promise<{
         id: string;

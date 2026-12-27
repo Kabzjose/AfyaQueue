@@ -1,0 +1,290 @@
+'use client';
+
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { CalendarCheck, CheckCircle2 } from 'lucide-react';
+import { EmptyState, ErrorBanner, LoadingState } from '@/components/StateViews';
+import { apiFetch, ApiError } from '@/lib/api';
+import { formatNairobiTime, todayNairobiDate } from '@/lib/datetime';
+import type { Facility, FacilityStaffMember } from '@/lib/types';
+
+function BookAppointmentContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialFacilityId = searchParams.get('facilityId') ?? '';
+  const initialStaffId = searchParams.get('staffId') ?? '';
+
+  const [facilities, setFacilities] = useState<Facility[]>([]);
+  const [loadingFacilities, setLoadingFacilities] = useState(true);
+  const [facilityId, setFacilityId] = useState(initialFacilityId);
+
+  const [staffList, setStaffList] = useState<FacilityStaffMember[]>([]);
+  const [loadingStaff, setLoadingStaff] = useState(false);
+  const [staffId, setStaffId] = useState(initialStaffId);
+
+  const [date, setDate] = useState(todayNairobiDate());
+  const [slots, setSlots] = useState<string[]>([]);
+  const [loadingSlots, setLoadingSlots] = useState(false);
+  const [selectedSlot, setSelectedSlot] = useState<string>('');
+
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  const loadFacilities = useCallback(async () => {
+    setLoadingFacilities(true);
+    setError(null);
+    try {
+      const data = await apiFetch<Facility[]>('/facilities', { auth: false });
+      setFacilities(data);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Failed to load clinics.');
+    } finally {
+      setLoadingFacilities(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      void loadFacilities();
+    }, 0);
+    return () => clearTimeout(id);
+  }, [loadFacilities]);
+
+  useEffect(() => {
+    if (!facilityId) {
+      return;
+    }
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      setLoadingStaff(true);
+      setError(null);
+      apiFetch<FacilityStaffMember[]>(`/facilities/${facilityId}/staff`, { auth: false })
+        .then((data) => {
+          if (cancelled) return;
+          setStaffList(data);
+          setStaffId((prev) => (data.some((s) => s.id === prev) ? prev : ''));
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setError(err instanceof ApiError ? err.message : 'Failed to load clinic workers.');
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoadingStaff(false);
+        });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [facilityId]);
+
+  useEffect(() => {
+    if (!staffId || !date) {
+      return;
+    }
+    let cancelled = false;
+    Promise.resolve().then(() => {
+      if (cancelled) return;
+      setLoadingSlots(true);
+      setSelectedSlot('');
+      setError(null);
+      apiFetch<string[]>(`/appointments/slots?staffId=${encodeURIComponent(staffId)}&date=${date}`)
+        .then((data) => {
+          if (!cancelled) setSlots(data);
+        })
+        .catch((err) => {
+          if (!cancelled) {
+            setError(err instanceof ApiError ? err.message : 'Failed to load available slots.');
+          }
+        })
+        .finally(() => {
+          if (!cancelled) setLoadingSlots(false);
+        });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [staffId, date]);
+
+  async function handleBook() {
+    if (!staffId || !selectedSlot) return;
+    setSubmitting(true);
+    setError(null);
+    try {
+      await apiFetch('/appointments', {
+        method: 'POST',
+        body: JSON.stringify({ staffId, startsAt: selectedSlot }),
+      });
+      router.push('/patient');
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Booking failed. Please pick another slot.');
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-slate-900">Book an appointment</h1>
+        <p className="mt-1 text-sm text-slate-600">
+          All times are shown in East Africa Time (Africa/Nairobi).
+        </p>
+      </div>
+
+      {error && <ErrorBanner message={error} />}
+
+      <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        {/* Step 1: Clinic */}
+        <div>
+          <label htmlFor="book-facility" className="block text-sm font-semibold text-slate-900">
+            1. Choose clinic
+          </label>
+          {loadingFacilities ? (
+            <div className="mt-2">
+              <LoadingState label="Loading clinics..." />
+            </div>
+          ) : (
+            <select
+              id="book-facility"
+              value={facilityId}
+              onChange={(e) => {
+                setFacilityId(e.target.value);
+                setStaffId('');
+                setSelectedSlot('');
+              }}
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+            >
+              <option value="">Select a clinic...</option>
+              {facilities.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {f.name} ({f.county})
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* Step 2: Worker */}
+        <div>
+          <label htmlFor="book-staff" className="block text-sm font-semibold text-slate-900">
+            2. Choose healthcare worker
+          </label>
+          {!facilityId ? (
+            <p className="mt-1.5 text-sm text-slate-500">Select a clinic first.</p>
+          ) : loadingStaff ? (
+            <div className="mt-2">
+              <LoadingState label="Loading workers..." />
+            </div>
+          ) : staffList.length === 0 ? (
+            <p className="mt-1.5 text-sm text-amber-800">
+              No active workers available at this clinic.
+            </p>
+          ) : (
+            <select
+              id="book-staff"
+              value={staffId}
+              onChange={(e) => {
+                setStaffId(e.target.value);
+                setSelectedSlot('');
+              }}
+              className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+            >
+              <option value="">Select a worker...</option>
+              {staffList.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.fullName}
+                  {s.title ? ` — ${s.title}` : ''}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
+
+        {/* Step 3: Date */}
+        <div>
+          <label htmlFor="book-date" className="block text-sm font-semibold text-slate-900">
+            3. Choose date
+          </label>
+          <input
+            id="book-date"
+            type="date"
+            min={todayNairobiDate()}
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            disabled={!staffId}
+            className="mt-1.5 block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 disabled:bg-slate-100 disabled:text-slate-400 focus:border-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+          />
+        </div>
+
+        {/* Step 4: Slots */}
+        <div>
+          <span className="block text-sm font-semibold text-slate-900">4. Choose time slot</span>
+          {!staffId ? (
+            <p className="mt-1.5 text-sm text-slate-500">
+              Select a clinic, worker, and date to see open times.
+            </p>
+          ) : loadingSlots ? (
+            <div className="mt-2">
+              <LoadingState label="Checking available slots..." />
+            </div>
+          ) : slots.length === 0 ? (
+            <div className="mt-2">
+              <EmptyState
+                title="No open slots on this date"
+                description="Try choosing another day or another healthcare worker."
+              />
+            </div>
+          ) : (
+            <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">
+              {slots.map((iso) => {
+                const isSelected = selectedSlot === iso;
+                return (
+                  <button
+                    key={iso}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedSlot(iso)}
+                    className={`flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${
+                      isSelected
+                        ? 'border-teal-700 bg-teal-700 text-white'
+                        : 'border-slate-300 bg-white text-slate-800 hover:border-teal-600 hover:bg-teal-50'
+                    }`}
+                  >
+                    {isSelected && <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />}
+                    <span>{formatNairobiTime(iso)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {/* Confirm */}
+        <div className="border-t border-slate-200 pt-4">
+          <button
+            type="button"
+            disabled={!selectedSlot || submitting}
+            onClick={handleBook}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+          >
+            <CalendarCheck className="h-4 w-4" aria-hidden="true" />
+            {submitting
+              ? 'Booking appointment...'
+              : selectedSlot
+                ? `Confirm booking for ${formatNairobiTime(selectedSlot)} EAT`
+                : 'Select a slot to book'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function BookAppointmentPage() {
+  return (
+    <Suspense fallback={<LoadingState label="Loading booking form..." />}>
+      <BookAppointmentContent />
+    </Suspense>
+  );
+}

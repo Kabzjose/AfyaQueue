@@ -18,6 +18,7 @@ AuthModule = __decorate([
     Module({
         imports: [
             JwtModule.registerAsync({
+                global: true,
                 inject: [ConfigService],
                 useFactory: (config) => ({
                     secret: config.getOrThrow('JWT_SECRET'),
